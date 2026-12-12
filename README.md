@@ -37,6 +37,7 @@ Repositorio / Repository: <https://github.com/Lahrenheit/dedicatedtol>
 - **Mapas / Ciclo**: edita el `SCENE_LOOP` de `server.cfg` con los mapas `mp_*` que hay en la carpeta `scn` de `demo.vpk` (en mayúsculas) y muestra la vista previa (`texs\<mapa>-tbn.tex`). Solo aparecen los mapas que tienen imagen.
 - **Configuración (server.cfg)**: todos los parámetros (puerto, nombre, contraseña, jugadores, tiempos, puntos, fuego aliado, etc.) con validación, importar/exportar JSON y **selección de la red base** del servidor.
 - **Red / IP**: cambia la dirección del matchmaker dentro de `Main.dll` (botón *Parchear IP*), prueba el DNS, crea la regla del firewall y muestra las IP locales y la pública.
+- **Log**: la opción *Habilitar log* guarda toda la actividad de la consola en `log.txt` (junto al programa).
 - **Idiomas**: español, português e English (selector arriba a la derecha).
 
 ### Requisitos
@@ -44,7 +45,7 @@ Repositorio / Repository: <https://github.com/Lahrenheit/dedicatedtol>
 - Windows (el servidor y el cliente de Torrente On-Line son de Windows).
 - Python 3.8 o superior **con tkinter** (incluido en el instalador oficial de Python), o el `.exe` compilado.
 - Una carpeta del servidor dedicado de Torrente On-Line (`Dedicated.exe`, `respawn.exe`, `vtserver.dll`, `server.cfg`, `comun\bin\release`).
-- Torrente On-Line instalado.
+- La carpeta del juego/cliente (con `demo.vpk`).
 
 ### Uso
 
@@ -59,15 +60,17 @@ python tol_server_manager.py
 
 ### Cómo trata los archivos
 
-- **Parchear IP**: solo cambia `Main.dll` cuando pulsas ese botón (máximo 15 caracteres; deja `Main.dll.bak`).
+- **DLL**: el servidor usa solo sus propias DLL; el manager no las modifica.
+- **Parchear IP**: solo cambia `Main.dll` cuando pulsas ese botón (máximo 15 caracteres; deja una copia `Main.dll.bak` la primera vez).
 - **Ruta de datos**: sin la opción `-p`, `Dedicated.exe` lee la carpeta de `demo.vpk` del registro (`HKLM\SOFTWARE\Virtual toys\Torrente on-line`, valor `path`); el manager la iguala a la carpeta del cliente al iniciar (puede pedir permisos de administrador).
 - **Red base**: se guarda como `netGUID` en el mismo registro que usa el cliente. El juego, al no ejecutarse como administrador, guarda su propia copia en el `VirtualStore` del usuario; el manager actualiza ambas.
 - La configuración del manager se guarda en `tol_manager.json`, junto al programa.
 
-### Compilar a .exe (auto-py-to-exe / PyInstaller)
+### Compilar a .exe
 
-- Script: `tol_server_manager.py`, modo *Window Based (hide the console)*.
-- **Icono**: elígelo en el campo *Icon*; la ventana usa el mismo. También puedes dejar un `icon.ico` junto al `.exe`.
+- Doble clic en **`build_exe.bat`**: busca Python 3.10–3.13, instala PyInstaller y crea `dist\Torrente_On-Line_Server_Manager_<versión>.exe` (un solo archivo, no necesita Python).
+- **Versión**: se toma de `APP_VERSION` en `tol_server_manager.py` (por ejemplo `v1.03`); también aparece en el título de la ventana.
+- **Icono**: el primer `.ico` de la carpeta `icon\`; se usa para el `.exe` y para la ventana.
 
 ### Limitaciones conocidas
 
@@ -87,6 +90,7 @@ python tol_server_manager.py
 - **Maps / Cycle**: edit the `SCENE_LOOP` in `server.cfg` using the `mp_*` maps found in the `scn` folder of `demo.vpk` (uppercase), with a preview (`texs\<map>-tbn.tex`). Only maps that have a preview are listed.
 - **Settings (server.cfg)**: every parameter (port, name, password, players, time, points, friendly fire, …) with validation, JSON import/export and **server base network** selection.
 - **Network / IP**: change the matchmaker address inside `Main.dll` (*Patch IP* button), test DNS, create the firewall rule, show local and public IPs.
+- **Log**: the *Enable log* option saves all console activity to `log.txt` (next to the program).
 - **Languages**: Español, Português and English (selector at the top right).
 
 ### Requirements
@@ -94,7 +98,7 @@ python tol_server_manager.py
 - Windows.
 - Python 3.8+ **with tkinter** (included in the official installer), or the compiled `.exe`.
 - A Torrente On-Line dedicated server folder (`Dedicated.exe`, `respawn.exe`, `vtserver.dll`, `server.cfg`, `comun\bin\release`).
-- Torrente On-Line installed
+- The game/client folder (with `demo.vpk`).
 
 ### Usage
 
@@ -109,15 +113,17 @@ python tol_server_manager.py
 
 ### How files are handled
 
-- **Patch IP** only changes `Main.dll` when you press that button (15 characters max; leaves `Main.dll.bak`).
+- **DLLs**: the server only uses its own DLLs; the manager does not modify them.
+- **Patch IP** only changes `Main.dll` when you press that button (15 characters max; keeps a `Main.dll.bak` copy the first time).
 - **Data path**: without `-p`, `Dedicated.exe` reads the `demo.vpk` folder from the registry (`HKLM\SOFTWARE\Virtual toys\Torrente on-line`, value `path`); the manager sets it to the client folder on start (it may ask for administrator rights).
 - **Base network** is stored as `netGUID` in the same registry key the client uses. Because the game runs without administrator rights, it keeps its own copy in the user's `VirtualStore`; the manager updates both.
 - Manager settings are saved in `tol_manager.json` next to the program.
 
-### Building an .exe (auto-py-to-exe / PyInstaller)
+### Building an .exe
 
-- Script: `tol_server_manager.py`, *Window Based (hide the console)*.
-- **Icon**: choose it in the *Icon* field; the window uses the same one. You can also drop an `icon.ico` next to the `.exe`.
+- Double-click **`build_exe.bat`**: it finds Python 3.10–3.13, installs PyInstaller and builds `dist\Torrente_On-Line_Server_Manager_<version>.exe` (single file, no Python needed).
+- **Version**: taken from `APP_VERSION` in `tol_server_manager.py` (e.g. `v1.03`); it also shows in the window title.
+- **Icon**: the first `.ico` in the `icon\` folder, used for both the `.exe` and the window.
 
 ### Known limitations
 
@@ -135,6 +141,13 @@ Administrador visual (Python + tkinter, sem dependências externas) para criar e
 - **Mapas / Ciclo**: edita o `SCENE_LOOP` com os mapas `mp_*` do `demo.vpk` e mostra a pré-visualização (`texs\<mapa>-tbn.tex`).
 - **Configuração (server.cfg)**: todos os parâmetros, importar/exportar JSON e escolha da **rede base** do servidor.
 - **Rede / IP**: altera o endereço do matchmaker no `Main.dll`, testa o DNS e cria a regra do firewall.
+- **Log**: a opção *Ativar log* salva toda a atividade do console em `log.txt`.
 - **Idiomas**: Español, Português, English.
 
 Requisitos: Windows e Python 3.8+ com tkinter (ou o `.exe` compilado). Uso: `python tol_server_manager.py`, depois indique a pasta do servidor e a pasta do cliente (onde está o `demo.vpk`).
+
+---
+
+## Licencia / License
+
+Sin licencia definida todavía: añade un archivo `LICENSE` si quieres permitir el uso y la redistribución. / No license yet: add a `LICENSE` file if you want to allow use and redistribution.
