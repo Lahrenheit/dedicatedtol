@@ -1,0 +1,25 @@
+Torrente On-Line Server Manager
+https://github.com/Lahrenheit/dedicatedtol
+
+USO
+1) Python 3.8+ con tkinter, o el .exe compilado. Ejecuta iniciar_manager.bat (o: python tol_server_manager.py).
+2) Pestana Servidor (abajo, "Carpetas"): indica la carpeta del servidor (Dedicated.exe, respawn.exe, server.cfg)
+   y la carpeta del cliente (donde esta demo.vpk).
+3) Mapas / Ciclo y Configuracion: edita el ciclo y los parametros y guarda.
+4) Iniciar servidor.
+
+NOTAS
+* El servidor usa solo sus propias DLL; el manager no las modifica.
+* Solo se modifica Main.dll si pulsas "Parchear IP" en Red / IP (queda una copia Main.dll.bak la primera vez).
+* Se lanza como el .bat original: "respawn.exe dedicated.exe" desde la carpeta del servidor, sin -p.
+* Dedicated.exe lee la carpeta de demo.vpk del registro (HKLM\SOFTWARE\Virtual toys\Torrente on-line, "path");
+  el manager la iguala a la carpeta del cliente al iniciar (puede pedir permiso de administrador).
+* "Habilitar log" (pestana Servidor) guarda toda la actividad de la consola en log.txt, junto al programa.
+* Idioma: selector arriba a la derecha (Espanol, Portugues, English).
+
+CREAR EL .EXE
+* Doble clic en build_exe.bat (necesita Python 3.10 a 3.13 con tkinter; instala PyInstaller solo).
+* Resultado: dist\Torrente_On-Line_Server_Manager_<version>.exe, un solo archivo.
+* La version sale de APP_VERSION en tol_server_manager.py (ahora v1.03) y se ve en el titulo de la ventana.
+* Icono: el primer .ico de la carpeta icon\ (para el .exe y la ventana).
+* Compilado, tol_manager.json y log.txt se guardan junto al .exe.
